@@ -1,7 +1,7 @@
 name: track
 on:
   schedule:
-    - cron: "*/30 5-21 * * *"   # UTC, ca. 6-23 Uhr deutscher Zeit
+    - cron: "7,37 5-21 * * *"   # UTC, ca. 6-23 Uhr deutscher Zeit
   workflow_dispatch:             # manueller Start per Knopf
 permissions:
   contents: write
