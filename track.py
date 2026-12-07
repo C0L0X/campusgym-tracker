@@ -26,9 +26,12 @@ try:
     img = ImageOps.autocontrast(bg.convert("L"))
     img = img.resize((img.width * 6, img.height * 6), Image.LANCZOS)
     img = ImageOps.expand(img, border=40, fill=255)   # weißer Rand
-    raw = pytesseract.image_to_string(
-        img, config="--psm 7 -c tessedit_char_whitelist=0123456789").strip()
-    count = raw if raw.isdigit() else ""
+    for psm in (7, 8, 13):   # Zeile, Wort, Rohtext - bei 1 Ziffer klappt oft nur 8/13
+        raw = pytesseract.image_to_string(
+            img, config=f"--psm {psm} -c tessedit_char_whitelist=0123456789").strip()
+        if raw.isdigit():
+            count = raw
+            break
 except Exception as e:
     print(f"[{now:%H:%M}] OCR-Fehler: {e}")
 
